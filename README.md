@@ -136,6 +136,7 @@ Corrections with a link to the official source are the most valuable
 contribution: TradingView, broker APIs and SEBI rules change. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py`
 before opening a PR. More free Claude Code packs from Viprasol:
+[claude-telegram-bot-skills](https://github.com/Viprasol-Tech/claude-telegram-bot-skills) ·
 [claude-broker-api-skills](https://github.com/Viprasol-Tech/claude-broker-api-skills) ·
 [claude-backtesting-skills](https://github.com/Viprasol-Tech/claude-backtesting-skills) ·
 [claude-prediction-market-skills](https://github.com/Viprasol-Tech/claude-prediction-market-skills) ·
