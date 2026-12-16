@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude TradingView Automation Skills: Claude Code skills that turn TradingView alerts into safe, real orders." width="100%">
 
-### Claude Code skills for automating TradingView
+# Claude TradingView Automation Skills: Alerts, Webhooks and Orders
+
+Claude Code skills for automating TradingView.
 
 **Alerts that don't repaint · locked-down webhook receivers · signal-to-order workers · Zerodha / Angel One / Dhan / Upstox under SEBI's 2026 algo rules · crypto and MT5 bridges · TradingView charts in your app**<br>
 From chart signal to broker order without double fills, missed exits or rejected orders.
@@ -13,7 +15,7 @@ From chart signal to broker order without double fills, missed exits or rejected
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-tradingview-automation-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-tradingview-automation-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -65,7 +67,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-tradingview-automation-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-tradingview-automation-skills
@@ -105,6 +115,30 @@ weekly   2026-12-01 2026-12-08 2026-12-15 2026-12-22 2026-12-29
 $ python nse_symbols.py resolve instruments_nfo.csv --name NIFTY --type FUT --front --roll-days 2
 tradingsymbol   NIFTY26NOVFUT
 ```
+
+## ❓ Questions people ask
+
+### Why is my TradingView webhook alert not reaching my server?
+
+As of November 2026, TradingView calls only ports 80 and 443, so a webhook URL with any other port is never called. It cancels a response slower than 3 seconds, and its source IPs are IPv4 only, as IPv6 endpoints are not supported. Retries are not documented, so assume none and check the Webhook status column in the alert log.
+[More on this](plugins/tradingview-automation/skills/webhook-receiver/SKILL.md)
+
+### Why are my Indian broker API orders rejected after 1 April 2026?
+
+From 1 April 2026 SEBI's retail algo framework applies fully, so API order place, modify and cancel from any IP other than your registered one is rejected. Quotes, WebSockets, order book and positions work from anywhere. Above 10 orders per second per client and exchange segment, the strategy must be registered with the exchange through the broker.
+[More on this](plugins/tradingview-automation/skills/indian-broker-apis/SKILL.md)
+
+### Why does MT5 WebRequest return -1 or error 4014?
+
+In MetaTrader 5, WebRequest and sockets work only in Expert Advisors and scripts, so an indicator gets error 4014, and neither works in the Strategy Tester. WebRequest returns the HTTP status, or -1 on failure. The usual cause of -1 is a URL missing from the allow-list under Tools, Options, Expert Advisors. Call `GetLastError()` for the reason.
+[More on this](plugins/tradingview-automation/skills/crypto-mt5-bridges/SKILL.md)
+
+### Why does {{close}} show up literally in my TradingView alert message?
+
+TradingView's `alert()` function does not process placeholders, so `{{close}}` inside an `alert()` message arrives literally. Build the text in Pine with `str.tostring()` and concatenation instead. Placeholders do work in `alertcondition()` messages, in strategy order-fill messages and in the alert dialog's message field.
+[More on this](plugins/tradingview-automation/skills/tv-alert-design/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
